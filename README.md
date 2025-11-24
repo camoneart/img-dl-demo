@@ -1,4 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Image Download Demo
+
+Next.js (App Router) を使用した、シンプルな画像ダウンロードデモアプリケーションです。
+クライアントサイド（ブラウザ）での画像フォーマット変換機能を実装しています。
+
+## 機能
+
+- **画像のプレビュー表示**: `next/image` を使用した最適化された表示
+- **フォーマット変換ダウンロード**:
+  - PNG (オリジナル)
+  - JPEG (軽量化)
+  - WebP (高圧縮)
+  - SVG (ラスター画像の埋め込みコンテナ)
+- **クライアントサイド処理**: サーバー負荷を抑えるため、Canvas APIを使用してブラウザ内で変換処理を実行
+
+## 技術スタック
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Logic**: Canvas API (Client-side Image Processing)
 
 ## Getting Started
 
@@ -16,21 +36,13 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## プロジェクト構造
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx`: メインのロジック（画像表示、変換、ダウンロード）
+- `public/image/`: デモ用画像ファイル
+- `_docs/`: 実装ログ (Local only)
 
-## Learn More
+## 注意点
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- SVG変換機能は、ラスター画像（PNG）をSVGタグ内に埋め込む形式です。ベクタートレース（パス化）は行われません。
+- 全ての変換処理はクライアントサイドで行われるため、端末のスペックによって処理速度が異なる場合があります。
